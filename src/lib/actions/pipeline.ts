@@ -47,7 +47,7 @@ export async function triggerPipelineAllDrafts(input: {
   const drafts = await prisma.listing.findMany({
     where: { status: "draft" },
     select: { id: true },
-    take: 50,
+    take: 20, // process in manageable batches
     orderBy: { updatedAt: "asc" },
   });
 

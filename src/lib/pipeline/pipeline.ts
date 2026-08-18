@@ -278,11 +278,34 @@ Rules:
 
 Return ONLY the JSON object.`;
 
-  const { text, tokenUsage } = await adapter.generate({
-    prompt,
-    system: prompts.SYSTEM_PROMPT,
-    json: true,
-  });
+  const maxRetries = 3;
+  let lastError: Error | null = null;
+  let text = "";
+  let tokenUsage: number | undefined;
+
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      const result = await adapter.generate({
+        prompt,
+        system: prompts.SYSTEM_PROMPT,
+        json: true,
+      });
+      text = result.text;
+      tokenUsage = result.tokenUsage;
+      lastError = null;
+      break;
+    } catch (err) {
+      lastError = err instanceof Error ? err : new Error(String(err));
+      if (attempt < maxRetries) {
+        const delay = Math.min(2000 * Math.pow(2, attempt - 1), 10000);
+        await new Promise((r) => setTimeout(r, delay));
+      }
+    }
+  }
+
+  if (lastError) {
+    return { ok: false, error: `AI generation failed after ${maxRetries} attempts: ${lastError.message}` };
+  }
 
   const parsed = JSON.parse(
     typeof text === "string" && text.trim().startsWith("{")
@@ -748,16 +771,44 @@ export async function runPipeline(
   return { ok: true, stagesCompleted };
 }
 
-/** Run pipeline for multiple listings (bulk enrichment). */
+/** Run pipeline for multiple listings with controlled concurrency. */
 export async function runPipelineBulk(
   listingIds: string[],
   options: { locale?: string; triggeredById?: string } = {},
 ): Promise<{ started: number }> {
-  for (const id of listingIds) {
-    // Fire-and-forget: don't await — let pipelines run concurrently
-    void runPipeline(id, options).catch((err) =>
-      console.error(`[pipeline ${id}]`, err),
-    );
+  const CONCURRENCY = 3; // max pipelines running at the same time
+  const BATCH_DELAY_MS = 2000; // pause between batches to avoid provider rate limits
+
+  let idx = 0;
+  const results: { ok: boolean; id: string }[] = [];
+
+  async function runNext(): Promise<void> {
+    while (idx < listingIds.length) {
+      const currentIdx = idx++;
+      const id = listingIds[currentIdx];
+      try {
+        const result = await runPipeline(id, options);
+        results.push({ ok: result.ok, id });
+      } catch (err) {
+        console.error(`[pipeline ${id}]`, err);
+        results.push({ ok: false, id });
+      }
+      // Small delay between individual pipelines to breathe
+      if (idx < listingIds.length) {
+        await new Promise((r) => setTimeout(r, 500));
+      }
+    }
   }
+
+  // Process in waves of CONCURRENCY
+  for (let i = 0; i < listingIds.length; i += CONCURRENCY) {
+    const batch = listingIds.slice(i, i + CONCURRENCY);
+    const workers = batch.map(() => runNext());
+    await Promise.all(workers);
+    if (i + CONCURRENCY < listingIds.length) {
+      await new Promise((r) => setTimeout(r, BATCH_DELAY_MS));
+    }
+  }
+
   return { started: listingIds.length };
 }
