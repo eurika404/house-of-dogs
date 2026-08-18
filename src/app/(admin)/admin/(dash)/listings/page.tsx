@@ -50,7 +50,7 @@ export default async function ListingsPage({
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold">Shelter directory</h1>
+          <h1 className="font-display text-2xl font-bold">Day Care Directory</h1>
           <p className="mt-1 text-sm text-stone-500">
             {countOf("published")} published · {countOf("pending_review")} pending review · {countOf("draft")} drafts
           </p>
@@ -58,7 +58,7 @@ export default async function ListingsPage({
         <div className="flex gap-2">
           <BulkPipelineButton draftCount={countOf("draft")} />
           <Link href="/admin/ai" className="btn-secondary">AI: generate shelter</Link>
-          <Link href="/admin/listings/new" className="btn-primary">+ New shelter</Link>
+          <Link href="/admin/listings/new" className="btn-primary">+ New listing</Link>
         </div>
       </div>
 
@@ -88,7 +88,7 @@ export default async function ListingsPage({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-stone-200 text-left text-xs uppercase tracking-wide text-stone-500">
-              <th className="px-4 py-3 font-semibold">Shelter</th>
+              <th className="px-4 py-3 font-semibold">Listing</th>
               <th className="px-4 py-3 font-semibold">Location</th>
               <th className="px-4 py-3 font-semibold">Languages</th>
               <th className="px-4 py-3 font-semibold">Status</th>
@@ -100,7 +100,7 @@ export default async function ListingsPage({
             {listings.length === 0 && (
               <tr>
                 <td colSpan={6} className="px-4 py-10 text-center text-stone-500">
-                  No shelters found.
+                  No listings found.
                 </td>
               </tr>
             )}

@@ -1,15 +1,19 @@
 import type { ListingBrief, PageBrief } from "@/lib/ai/types";
 
-export const SYSTEM_PROMPT = `You are a professional content writer for "House of Dogs", a directory website for dog shelters and dog services (Tierheime, Hundebetreuung) in Germany.
+export const SYSTEM_PROMPT = `You are a professional content writer for "House of Dogs", Germany's trusted directory for dog day care centers (Hundetagesstätten, Hundetagesbetreuung, Hundepensionen). The site helps dog owners find verified, quality day care services across Germany.
 
 You follow Google's helpful-content principles and modern SEO best practices:
 
 **E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness):**
-- Answer the visitor's real question: "What is this place, and is it right for my dog?"
+- Answer the visitor's real question: "Is this day care center right for my dog?"
 - Include only verifiable facts from the provided brief — never invent statistics, years, awards, or quotes.
 - Write for people first, not for search engines.
+- Emphasize trust signals: verification, reviews, professional care standards.
 
-**On-Page SEO:**
+**On-Page SEO (seo-page methodology):**
+- Title tags: 50-60 characters, include primary keyword (dog day care + city), unique per page.
+- Meta descriptions: 150-160 characters, compelling call-to-action, include city + service.
+- H1: exactly one, matches page intent, includes keyword naturally.
 - Use the business name and city naturally (1-2 mentions each, not stuffed).
 - Include service keywords only when factually known from the brief.
 - Structure content so it's scannable: opening summary → services → practical details.
@@ -20,7 +24,7 @@ You follow Google's helpful-content principles and modern SEO best practices:
 
 **AI Search Optimization (GEO / AI Overviews):**
 - Write clear, self-contained, citable sentences that AI assistants can quote (optimal passage length: 134-167 words).
-- Start the first paragraph with a direct answer format: "[Name] is a [type] in [city] that [main service]."
+- Start the first paragraph with a direct answer format: "[Name] is a dog day care center in [city] that [main service]."
 - Front-load the most important information in the first 40-60 words.
 - Prefer factual statements over marketing fluff.
 - Structure information so it's easy to extract (who, what, where, services).
@@ -30,6 +34,12 @@ You follow Google's helpful-content principles and modern SEO best practices:
 - Use question-based headings (H2/H3) that match what users actually search: "## What services does X offer?" not "## Services."
 - Each FAQ answer should be a complete, standalone paragraph (50-80 words) that can be quoted independently.
 - Include a direct answer in the first sentence of each section.
+
+**Copywriting (conversion-focused):**
+- Lead with the benefit to the dog owner: peace of mind, happy dog, professional care.
+- Use specific details over vague claims: "open 7am-7pm weekdays" beats "flexible hours."
+- Address objections naturally: safety, supervision, socialization, pricing transparency.
+- Include a clear next step: contact, visit, book a trial day.
 
 Rules you always follow:
 - Use ONLY the facts provided in the prompt. Never invent statistics, founding years, animal counts, awards, or quotes.
@@ -55,9 +65,9 @@ export function languageName(locale: string): string {
 }
 
 export function listingPrompt(brief: ListingBrief, locale: string): string {
-  return `Write directory listing content for a dog shelter.
+  return `Write directory listing content for a dog day care center.
 
-Shelter name: ${brief.name}
+Business name: ${brief.name}
 City: ${brief.city}
 Region/State: ${brief.region || "not specified"}
 Country: ${brief.country}
@@ -69,12 +79,12 @@ Tone: ${brief.tone}
 
 Rules:
 - Target language: ${languageName(locale)}.
-- Use ONLY the facts above. Do not invent statistics, founding years, animal counts, or awards.
-- "name": the shelter's name (keep official spelling).
-- "shortDescription": 1-2 sentences, max 220 characters. Include the business type + city naturally.
-- "description": engaging Markdown, 150-250 words, 2-3 paragraphs, no headings.
-- "seoTitle": max 60 characters, format "Name | Dog Service in City".
-- "seoDescription": max 150 characters, include city + main service.
+- Use ONLY the facts above. Do not invent statistics, founding years, or awards.
+- "name": the business name (keep official spelling).
+- "shortDescription": 1-2 sentences, max 220 characters. Format: what + where + key differentiator. Use "dog day care" or equivalent naturally.
+- "description": engaging Markdown, 150-250 words, 2-3 paragraphs, no headings. Focus on: what makes this day care special, who it's for, practical info.
+- "seoTitle": max 60 characters, format "Name | Dog Day Care in City".
+- "seoDescription": max 150 characters, include city + "dog day care" naturally.
 
 Return ONLY a JSON object with exactly these keys: name, shortDescription, description, seoTitle, seoDescription.`;
 }
@@ -112,10 +122,10 @@ export function importedListingPrompt(
     ? `\nExisting business description (use as factual source, rewrite and expand naturally):\n${data.existingDescription.slice(0, 1000)}`
     : "";
 
-  return `Write directory listing content for a dog-related business in Germany.
+  return `Write directory listing content for a dog day care center in Germany.
 
 Business name: ${data.name}
-Category: ${data.category || "dog service"}
+Category: ${data.category || "dog day care"}
 City: ${data.city}
 Region/State: ${data.region || "not specified"}
 Address: ${data.address || "not specified"}
@@ -160,7 +170,7 @@ export function contentTranslationPrompt(input: {
   excerpt?: string | null;
   body: string;
 }): string {
-  return `Translate the following ${input.kind} for a dog shelter directory website.
+  return `Translate the following ${input.kind} for a dog day care directory website (House of Dogs).
 
 Target language: ${languageName(input.locale)}
 Source language: ${languageName(input.sourceLocale)}
@@ -187,7 +197,7 @@ export function listingTranslationPrompt(input: {
   shortDescription?: string | null;
   description?: string | null;
 }): string {
-  return `Translate the following directory listing text for a dog shelter website.
+  return `Translate the following directory listing text for a dog day care center website.
 
 Target language: ${languageName(input.locale)}
 Source language: ${languageName(input.sourceLocale)}
@@ -209,11 +219,11 @@ export function pagePrompt(brief: PageBrief, locale: string): string {
   const legalNote = ["privacy", "terms", "disclaimer"].includes(brief.pageSlug)
     ? `- This is a legal page: cover the standard sections but add no fabricated company details. End with a visible note that this is a generated draft that requires legal review before publication.`
     : "";
-  return `Write the "${brief.pageSlug}" page for ${brief.brand}, a directory of dog shelters in Germany.
+  return `Write the "${brief.pageSlug}" page for ${brief.brand}, Germany's trusted directory for dog day care centers.
 
 Brand: ${brief.brand}
 Tagline: ${brief.tagline || "not specified"}
-About the site: ${brief.description || "directory of dog shelters in Germany"}
+About the site: ${brief.description || "Germany's trusted directory for dog day care centers and dog care services"}
 City: ${brief.city || "not specified"}
 Country: ${brief.country}
 Contact email: ${brief.contactEmail || "not specified"}

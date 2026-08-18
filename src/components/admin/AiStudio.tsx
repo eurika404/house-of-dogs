@@ -141,7 +141,7 @@ export function AiStudio({
       <div className="mt-6 flex flex-wrap gap-2 border-b border-stone-200 pb-3">
         {(
           [
-            ["listing", "Generate shelter listing"],
+            ["listing", "Generate listing"],
             ["translate", "Auto-translate content"],
             ["page", "Generate core pages"],
             ["import", "📥 Bulk Import"],
@@ -174,13 +174,13 @@ export function AiStudio({
                     brief: { ...brief, categoryIds: listingCategoriesSel },
                     locales: listingLocales,
                   }),
-                "Generation queued — the shelter will appear as a draft in Listings.",
+                "Generation queued — the listing will appear as a draft in Listings.",
               );
             }}
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="label" htmlFor="b-name">Shelter name *</label>
+                <label className="label" htmlFor="b-name">Listing name *</label>
                 <input
                   id="b-name"
                   className="input"
@@ -288,14 +288,14 @@ export function AiStudio({
             </div>
 
             <button type="submit" disabled={pending} className="btn-primary">
-              {pending ? "Queueing…" : "Generate shelter listing"}
+              {pending ? "Queueing…" : "Generate listing"}
             </button>
           </form>
 
           <aside className="card h-fit p-5 text-sm text-stone-600">
             <h2 className="font-semibold text-ink">How it works</h2>
             <ol className="mt-3 list-decimal space-y-2 pl-4">
-              <li>Enter the verified facts about the shelter.</li>
+              <li>Enter the verified facts about the business.</li>
               <li>AI writes name, short & full descriptions, and SEO metadata for each selected language.</li>
               <li>The shelter is created as a <strong>draft</strong> — review it in Listings, then publish.</li>
             </ol>
@@ -321,7 +321,7 @@ export function AiStudio({
           >
             <p className="text-sm text-stone-600">
               Generates AI draft translations (from English) for every published article, page, and
-              shelter that is missing a translation in the selected languages.
+              listing that is missing a translation in the selected languages.
             </p>
             <div>
               <p className="label">Target languages</p>

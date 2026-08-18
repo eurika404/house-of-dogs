@@ -20,19 +20,19 @@ export class MockProvider implements AiProvider {
   private detectJsonRequest(prompt: string): Record<string, unknown> | null {
     const isDe = /Target language:\s*German/i.test(prompt);
 
-    // Listing generation: keys line + "Shelter name:" or "Business name:" brief block
-    if (/keys: name, shortDescription, description/i.test(prompt) && /(Shelter|Business) name:/i.test(prompt)) {
-      const name = /(?:Shelter|Business) name:\s*(.+)/i.exec(prompt)?.[1]?.trim() ?? "Tierheim";
+    // Listing generation: keys line + "Business name:" brief block
+    if (/keys: name, shortDescription, description/i.test(prompt) && /Business name:/i.test(prompt)) {
+      const name = /Business name:\s*(.+)/i.exec(prompt)?.[1]?.trim() ?? "Hundetagesstätte";
       const city = /City:\s*(.+)/i.exec(prompt)?.[1]?.trim() ?? "Germany";
       return isDe ? mockListingDe(name, city) : mockListingEn(name, city);
     }
 
     // Listing translation
     if (/Translate the following directory listing/i.test(prompt)) {
-      const name = /Name:\s*(.+)/i.exec(prompt)?.[1]?.trim() ?? "Tierheim";
+      const name = /Name:\s*(.+)/i.exec(prompt)?.[1]?.trim() ?? "Hundetagesstätte";
       const short =
         /Short description:\s*(.+)/i.exec(prompt)?.[1]?.trim() ??
-        "Shelter description";
+        "Dog day care description";
       const desc =
         /Description \(Markdown\):\n([\s\S]+)$/i.exec(prompt)?.[1]?.trim() ?? "";
       if (isDe) {
@@ -70,32 +70,32 @@ export class MockProvider implements AiProvider {
 function mockListingEn(name: string, city: string) {
   return {
     name,
-    shortDescription: `${name} in ${city} is a non-profit animal shelter caring for dogs until they find a loving new home.`,
+    shortDescription: `${name} in ${city} is a professional dog day care center offering trusted, supervised care for dogs while their owners are away.`,
     description: [
-      `${name} is a non-profit animal shelter located in ${city}, Germany. The team of permanent staff and volunteers cares for dogs of all ages and sizes — from lively puppies to calm seniors waiting for a second chance.`,
+      `${name} is a professional dog day care center in ${city}, Germany. The experienced team provides a safe, engaging environment where dogs can socialize, play, and receive attentive care throughout the day.`,
       "",
-      "Every dog receives a veterinary check, vaccinations, deworming, microchipping and neutering (where age-appropriate) before adoption. The shelter team assesses each dog's character carefully so that adopters get an honest picture of their future companion's needs.",
+      "Every dog benefits from structured routines, supervised group play, and individual attention tailored to their temperament and energy level. Whether your dog is a playful puppy or a calm senior, the staff ensures each guest feels comfortable and happy.",
       "",
-      `Visits are welcome during opening hours. If you are considering adopting, the team at ${name} will gladly advise you — from the first meeting to the settling-in period at home. The shelter is funded by donations, adoption fees and membership fees; every contribution directly helps the animals in its care.`,
+      `Open weekdays and weekends, ${name} welcomes dogs of all breeds and sizes. Contact the center to learn about their services, availability, and pricing — or to book a trial day for your furry companion. Professional dog care gives you peace of mind while your dog has a great time.`,
     ].join("\n"),
-    seoTitle: `${name} – Dog Shelter in ${city}`,
-    seoDescription: `${name} in ${city}: adopt a dog, visit the shelter, or support their work. Opening hours, contact details and adoption information.`,
+    seoTitle: `${name} – Dog Day Care in ${city}`,
+    seoDescription: `${name} in ${city}: professional dog day care, supervised play, and trusted care for your dog. Contact, opening hours, and services.`,
   };
 }
 
 function mockListingDe(name: string, city: string) {
   return {
     name,
-    shortDescription: `${name} in ${city} ist ein gemeinnütziges Tierheim, das Hunde pflegt, bis sie ein liebevolles Zuhause finden.`,
+    shortDescription: `${name} in ${city} ist eine professionelle Hundetagesbetreuung, die zuverlässige und beaufsichtigte Pflege für Hunde bietet.`,
     description: [
-      `${name} ist ein gemeinnütziges Tierheim in ${city}. Ein Team aus Festangestellten und Ehrenamtlichen kümmert sich um Hunde jeden Alters — von verspielten Welpen bis zu ruhigen Senioren, die auf eine zweite Chance warten.`,
+      `${name} ist eine professionelle Hundetagesbetreuung in ${city}, Deutschland. Das erfahrene Team bietet eine sichere und anregende Umgebung, in der Hunde den ganzen Tag über sozialisiert, spielen und aufmerksame Pflege erhalten.`,
       "",
-      "Jeder Hund wird vor der Adoption tierärztlich untersucht, geimpft, entwurmt, gechipt und altersgerecht kastriert. Das Team beobachtet den Charakter jedes Hundes genau, damit Adoptierende ein ehrliches Bild von den Bedürfnissen ihres künftigen Begleiters bekommen.",
+      "Jeder Hund profitiert von strukturierten Routinen, beaufsichtigter Gruppenbeschäftigung und individueller Aufmerksamkeit, die auf sein Temperament und sein Energieniveau abgestimmt ist. Egal ob dein Hund ein verspielter Welpe oder ein ruhiger Senior ist — das Team sorgt dafür, dass sich jeder Gast wohlfühlt.",
       "",
-      `Besuche sind während der Öffnungszeiten herzlich willkommen. Wenn du über eine Adoption nachdenkst, berät dich das Team von ${name} gerne — vom ersten Kennenlernen bis zur Eingewöhnung zu Hause. Das Tierheim finanziert sich über Spenden, Adoptionsgebühren und Mitgliedsbeiträge; jeder Beitrag kommt direkt den Tieren zugute.`,
+      `${name} empfängt Hunde aller Rassen und Größen an Werktagen und Wochenenden. Kontaktiere das Zentrum, um mehr über die Leistungen, Verfügbarkeit und Preise zu erfahren — oder um einen Probetag für deinen pelzigen Begleiter zu buchen. Professionelle Hundebetreuung gibt dir ein gutes Gewissen, während deinen Hund eine großartige Zeit erwartet.`,
     ].join("\n"),
-    seoTitle: `${name} – Tierheim in ${city}`,
-    seoDescription: `${name} in ${city}: Hund adoptieren, Tierheim besuchen oder die Arbeit unterstützen. Öffnungszeiten, Kontaktdaten und Adoptionsinfos.`,
+    seoTitle: `${name} – Hundetagesbetreuung in ${city}`,
+    seoDescription: `${name} in ${city}: professionelle Hundetagesbetreuung, beaufsichtigte Beschäftigung und zuverlässige Pflege. Kontakt, Öffnungszeiten und Leistungen.`,
   };
 }
 

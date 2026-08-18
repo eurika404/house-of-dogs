@@ -19,7 +19,7 @@ export async function generateMetadata({
     title: locale === "de" ? "Artikel & Ratgeber — Hundeheime in Deutschland" : "Articles & Guides — Dog Shelters in Germany",
     description: locale === "de"
       ? "Ratgeber zur Hundeadoption, Tierheim-Besuche, Kosten und Vorbereitungen. Expertenwissen für zukünftige Hundebesitzer in Deutschland."
-      : "Guides on dog adoption, shelter visits, costs, and preparation. Expert advice for future dog owners in Germany.",
+      : "Expert guides on dog care, day care selection, costs, and preparation. Advice for dog owners in Germany.",
   });
 }
 

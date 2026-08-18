@@ -84,7 +84,7 @@ export default async function DashboardPage() {
       show: hasPermission(user.role, "content.read"),
     },
     {
-      label: "Published shelters",
+      label: "Published listings",
       value: count(listings, "published"),
       href: "/admin/listings?status=published",
       show: hasPermission(user.role, "listing.read"),
@@ -115,7 +115,7 @@ export default async function DashboardPage() {
         </div>
         <div className="flex gap-2">
           <Link href="/admin/articles/new" className="btn-primary">+ New article</Link>
-          <Link href="/admin/listings/new" className="btn-secondary">+ New shelter</Link>
+          <Link href="/admin/listings/new" className="btn-secondary">+ New listing</Link>
         </div>
       </div>
 
@@ -149,7 +149,7 @@ export default async function DashboardPage() {
                     <p className="mt-1 text-sm text-emerald-700">Complete ✓</p>
                   ) : (
                     <p className="mt-1 text-sm text-stone-600">
-                      Missing: {m.articles} articles · {m.pages} pages · {m.listings} shelters
+                      Missing: {m.articles} articles · {m.pages} pages · {m.listings} listings
                     </p>
                   )}
                 </div>

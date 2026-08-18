@@ -28,7 +28,7 @@ export async function generateMetadata({
     title: locale === "de" ? "Hundeheime in Deutschland — Verzeichnis" : "Dog Shelters in Germany — Directory",
     description: locale === "de"
       ? "Finden Sie Tierheime, Hundeschutzhöfe und Hundebetreuung in Ihrer Nähe. Durchsuchen Sie unser Verzeichnis mit über 650 Einträgen in ganz Deutschland."
-      : "Find dog shelters, rescues, and dog care services near you. Browse our directory of 650+ listings across Germany.",
+      : "Find trusted dog day care centers and care services near you. Browse our directory of 650+ verified listings across Germany.",
   });
 }
 

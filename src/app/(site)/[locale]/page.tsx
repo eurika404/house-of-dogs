@@ -142,7 +142,7 @@ export default async function HomePage({
           <div className="max-w-xl">
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
               <ShieldIcon className="h-4 w-4 text-brand-300" />
-              {settings.tagline ?? "Dog shelters across Germany"}
+              {settings.tagline ?? "Germany's trusted dog day care directory"}
             </p>
             <h1 className="font-display text-4xl font-bold leading-tight tracking-tight text-white drop-shadow-lg sm:text-5xl">
               {settings.hero_title ?? t("home.searchTitle")}
@@ -223,7 +223,7 @@ export default async function HomePage({
         </section>
       )}
 
-      {/* Featured shelters */}
+      {/* Featured day care centers */}
       {featuredListings.length > 0 && (
         <section className="bg-white py-14">
           <div className="container-site">

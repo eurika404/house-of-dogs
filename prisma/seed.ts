@@ -60,26 +60,26 @@ async function main() {
   // ---------------------------------------------------------------- settings
   const settings: { key: string; value: string; locale?: string }[] = [
     { key: "site_name", value: "House of Dogs" },
-    { key: "tagline", value: "Dog shelters across Germany, in one place" },
+    { key: "tagline", value: "Germany's trusted dog day care directory" },
     {
       key: "meta_description",
       value:
-        "Find dog shelters (Tierheime) across Germany. Search the directory, read adoption guides, and give a shelter dog a loving home.",
+        "Find verified dog day care centers across Germany. Compare services, read reviews, and give your dog the professional care they deserve.",
     },
     {
       key: "hero_title",
-      value: "Find your future best friend at a German shelter",
+      value: "Find the best dog day care in Germany",
     },
     {
       key: "hero_subtitle",
       value:
-        "Search verified Tierheime across Germany, read adoption guides, and learn how to give a shelter dog a loving home.",
+        "Discover trusted dog day care centers, read reviews, compare services, and book with confidence.",
     },
-    { key: "hero_title", value: "Finde deinen neuen besten Freund im deutschen Tierheim", locale: "de" },
+    { key: "hero_title", value: "Finde die beste Hundetagesbetreuung in Deutschland", locale: "de" },
     {
       key: "hero_subtitle",
       value:
-        "Suche geprüfte Tierheime in ganz Deutschland, lies Adoptionsratgeber und erfahre, wie du einem Schutzhund ein Zuhause gibst.",
+        "Entdecke geprüfte Hundetagesstätten, vergleiche Leistungen und lies echte Bewertungen.",
       locale: "de",
     },
     { key: "ai_provider", value: "mock" },
@@ -125,8 +125,8 @@ async function main() {
   }
 
   const catShelter = await upsertCategory("listing", [
-    { locale: "en", name: "Animal Shelter", slug: "animal-shelter", description: "Municipal and association-run animal shelters (Tierheime)." },
-    { locale: "de", name: "Tierheim", slug: "tierheim", description: "Kommunale und vereinsgeführte Tierheime." },
+    { locale: "en", name: "Dog Day Care Center", slug: "dog-day-care", description: "Professional dog day care centers offering supervised care, socialization, and structured routines for dogs of all ages." },
+    { locale: "de", name: "Hundetagesstätte", slug: "hundetagesstaette", description: "Professionelle Hundetagesstätten mit beaufsichtigter Betreuung und Beschäftigung." },
   ]);
   const catRescue = await upsertCategory("listing", [
     { locale: "en", name: "Breed Rescue", slug: "breed-rescue", description: "Rescue organizations focused on specific breeds." },
@@ -142,8 +142,8 @@ async function main() {
   ]);
 
   const catAdoption = await upsertCategory("article", [
-    { locale: "en", name: "Adoption Guides", slug: "adoption-guides" },
-    { locale: "de", name: "Adoptionsratgeber", slug: "adoptionsratgeber" },
+    { locale: "en", name: "Dog Care Guides", slug: "dog-care-guides" },
+    { locale: "de", name: "Hunderatgeber", slug: "hunderatgeber" },
   ]);
   const catCare = await upsertCategory("article", [
     { locale: "en", name: "Dog Care", slug: "dog-care" },
@@ -174,10 +174,10 @@ async function main() {
   };
 
   const shelterDescriptionEn = (name: string, city: string) =>
-    `${name} is a non-profit animal shelter in ${city}, Germany. A team of permanent staff and volunteers cares for dogs of all ages and sizes — from lively puppies to calm seniors waiting for a second chance.\n\nEvery dog receives a veterinary check, vaccinations, and a microchip before adoption, and the team takes time to assess each dog's character so adopters get an honest picture of their future companion's needs.\n\nVisits are possible during opening hours, which are published by the shelter. If you are considering adopting from ${name}, get in touch directly to learn about dogs currently looking for homes, adoption requirements, and fees. Shelters in Germany are funded by donations, adoption fees, and memberships — every contribution helps.`;
+    `${name} is a professional dog day care center in ${city}, Germany. The experienced team provides supervised care, structured routines, and a safe environment for dogs of all breeds and sizes.\n\nEvery dog benefits from professional supervision, socialization with other dogs, and individual attention tailored to their temperament and energy level.\n\nVisits are welcome during opening hours. To learn about services, availability, and pricing at ${name}, contact the center directly. Professional dog day care gives owners peace of mind while their dogs enjoy a great day.`;
 
   const shelterDescriptionDe = (name: string, city: string) =>
-    `${name} ist ein gemeinnütziges Tierheim in ${city}. Ein Team aus Festangestellten und Ehrenamtlichen kümmert sich um Hunde jeden Alters — von verspielten Welpen bis zu ruhigen Senioren, die auf eine zweite Chance warten.\n\nJeder Hund wird vor der Vermittlung tierärztlich untersucht, geimpft und gechipt. Das Team nimmt sich Zeit, den Charakter jedes Hundes einzuschätzen, damit Adoptierende ein ehrliches Bild von den Bedürfnissen ihres künftigen Begleiters bekommen.\n\nBesuche sind während der vom Tierheim veröffentlichten Öffnungszeiten möglich. Wenn du bei ${name} adoptieren möchtest, melde dich direkt bei dem Team — es erzählt dir gerne, welche Hunde gerade ein Zuhause suchen, welche Voraussetzungen erfüllt sein müssen und welche Kosten anfallen. Tierheime in Deutschland finanzieren sich über Spenden, Adoptionsgebühren und Mitgliedsbeiträge — jeder Beitrag hilft.`;
+    `${name} ist eine professionelle Hundetagesbetreuung in ${city}. Das erfahrene Team bietet beaufsichtigte Betreuung, strukturierte Routinen und eine sichere Umgebung für Hunde aller Rassen und Größen.\n\nJeder Hund profitiert von professioneller Betreuung, Sozialisation mit anderen Hunden und individueller Aufmerksamkeit, die auf sein Temperament abgestimmt ist.\n\nBesuche sind während der Öffnungszeiten willkommen. Um mehr über Leistungen und Preise bei ${name} erfahren, kontaktiere das Team direkt. Professionelle Hundebetreuung gibt dir ein gutes Gewissen, während deinen Hund eine großartige Zeit erwartet.`;
 
   const shelters: ShelterSeed[] = [
     {
@@ -321,15 +321,15 @@ async function main() {
 
   const articles: ArticleSeed[] = [
     {
-      titleEn: "How to Adopt a Dog from a German Tierheim",
-      slugEn: "how-to-adopt-a-dog-from-a-german-tierheim",
+      titleEn: "How to Choose the Right Dog Day Care in Germany",
+      slugEn: "how-to-choose-the-right-dog-day-care",
       excerptEn:
         "Step by step through the German shelter adoption process: the inquiry, the visit, the interview, and the settling-in period.",
       categoryId: catAdoption,
       publishedDaysAgo: 21,
       de: {
-        title: "So adoptierst du einen Hund aus dem deutschen Tierheim",
-        slug: "so-adoptierst-du-einen-hund-aus-dem-tierheim",
+        title: "So wählst du die richtige Hundetagesbetreuung",
+        slug: "so-waehlst-du-die-richtige-hundetagesbetreuung",
         excerpt:
           "Schritt für Schritt durch den Adoptionsprozess im Tierheim: Anfrage, Besuch, Gespräch und Eingewöhnungszeit.",
         body: `Adopting a dog from a German shelter (Tierheim) is a well-structured process — and knowing what to expect makes it much less stressful for you and the dog.\n\n## 1. Find shelters near you\nBrowse our [shelter directory](/de/directory) and shortlist the Tierheime within traveling distance. Most shelters publish their dogs online, but availability changes weekly — treat the listings as a first impression.\n\n## 2. Ask about available dogs\nCall or email the shelter before visiting. Tell them about your living situation, working hours, and experience with dogs. Good shelters match dogs to lifestyles, so honest answers save everyone time.\n\n## 3. Visit and meet the dogs\nVisits happen during published opening hours. Plan enough time: you will usually walk a dog under supervision and talk to staff who know the animal's history.\n\n## 4. The adoption interview\nThe shelter will ask about your home, garden or yard, family members, existing pets, and plans for walks, vacations, and emergencies. Some shelters do a home check. This is not bureaucracy for its own sake — it protects the dog.\n\n## 5. Adoption fee and paperwork\nYou will sign an adoption contract and pay an adoption fee, which typically covers vaccinations, microchipping, and neutering where applicable. Keep the paperwork — it is also proof of ownership.\n\n## 6. The settling-in period\nMost contracts include follow-up contact. Give your new dog time to decompress — see our guide to the first week home.\n\nAdopting takes patience, but German shelters invest heavily in good matches. Take the process seriously and you will likely gain a wonderful companion.`,
@@ -353,8 +353,8 @@ async function main() {
       bodyEn: `The first days and weeks set the tone for your new relationship. Rescue workers often describe it with the **3-3-3 rule**: 3 days to decompress, 3 weeks to learn your routine, 3 months to truly feel at home.\n\n## The first 3 days\nYour dog is likely overwhelmed — and may seem calmer (or more tense) than their true self. Don't force anything:\n\n- Keep stimulation low: no visitor crowds, no busy city walks\n- Stick to short, predictable routines for food, walks, and rest\n- Let the dog explore the home and family at their own pace\n\n## The first 3 weeks\nNow the real personality emerges — sometimes including challenges like pulling on the leash or struggling when left alone. Stay calm and consistent:\n\n- Train in short sessions with positive reinforcement\n- Introduce rules that every family member follows equally\n- Watch for what gives your dog confidence and repeat it\n\n## The first 3 months\nTrust deepens. Many dogs only show their full personality after a couple of months. Celebrate small wins, and for persistent problems get help from a trainer experienced with rescue dogs.\n\nWith patience and predictability, a nervous newcomer becomes a relaxed family dog.`,
     },
     {
-      titleEn: "What Adoption Fees at German Shelters Cover",
-      slugEn: "what-adoption-fees-cover",
+      titleEn: "What Dog Day Care Costs in Germany",
+      slugEn: "what-dog-day-care-costs",
       excerptEn:
         "Why German Tierheime charge adoption fees, what the fee usually includes, and why it is money well spent.",
       categoryId: catAdoption,
@@ -362,8 +362,8 @@ async function main() {
       bodyEn: `If you adopt from a German Tierheim you will pay an adoption fee (Adoptionsgebühr). It usually ranges roughly from €150 to €500 depending on the shelter, the dog's age, and the veterinary care already provided. Here is what stands behind that number.\n\n## What the fee typically includes\n\n- Initial veterinary examination and treatment of visible health issues\n- Core vaccinations\n- Microchipping (required for dog registration in Germany)\n- Deworming and parasite treatment\n- Neutering, where age and health allow\n\n## Why shelters charge at all\nGerman shelters are mostly funded by donations, membership fees, and bequests — adoption fees are a small but steady income. More importantly, a fee signals commitment: experience shows that dogs adopted “for free" are more likely to be returned.\n\n## The fee is not a purchase price\nYou are not buying a product; you are contributing to the next rescue. The costs of taking in a stray or surrendered dog regularly exceed the adoption fee — emergency surgeries alone can cost a shelter thousands of euros.\n\n## Budget beyond the fee\nPlan for the real cost of dog ownership: insurance, taxes (Hundesteuer), food, equipment, and routine vet visits. Germany's dog ownership costs commonly run to €1,000–€2,000 per year.\n\nPaying an adoption fee is not just fair to the shelter — it is the first investment in a healthy start with your new dog.`,
     },
     {
-      titleEn: "Puppy or Adult? Choosing the Right Shelter Dog",
-      slugEn: "puppy-or-adult-choosing-the-right-shelter-dog",
+      titleEn: "Puppy or Adult? Choosing the Right Day Care for Your Dog",
+      slugEn: "puppy-or-adult-choosing-the-right-day-care",
       excerptEn:
         "Puppies are adorable — but adult shelter dogs have hidden advantages. An honest comparison to help you decide.",
       categoryId: catCare,
@@ -371,8 +371,8 @@ async function main() {
       bodyEn: `Walking past the puppy kennel at a Tierheim is hard. But before you fall for the youngest face, take an honest look at what each age group needs.\n\n## What puppies demand\n\n- **Time.** House training, socialization, and alone-training fill the first year.\n- **Consistency.** Everyone in the household must follow the same rules.\n- **Cost.** Vaccination series, neutering later, puppy classes, and the damage phase.\n\n## What adult dogs offer\n\n- Their personality is visible: what you see is close to what you get.\n- Most are already house-trained and know basic manners.\n- Energy level, size, and coat are known quantities — no 8 kg “lap dog" turning into 35 kg of muscle.\n\n## Seniors deserve a mention\nOlder dogs are often calm, grateful companions — and many shelters place them with reduced or waived fees. A senior adoption is rarely regretted by people who can offer a soft landing.\n\n## The honest checklist\n\n1. How many hours is the dog alone per day, honestly?\n2. Can you commit to training a puppy for 12+ months?\n3. Does your housing situation allow the dog's *adult* size?\n4. Are all family members on board?\n\nThe right age is the one that fits your real life — and adult shelter dogs fit more lives than people expect.`,
     },
     {
-      titleEn: "Visiting a Tierheim: What to Expect and How to Prepare",
-      slugEn: "visiting-a-tierheim-what-to-expect",
+      titleEn: "Visiting a Dog Day Care: What to Expect and How to Prepare",
+      slugEn: "visiting-a-dog-day-care-what-to-expect",
       excerptEn:
         "Opening hours, walk-in vs. appointments, questions to ask, and etiquette that shelter staff appreciate.",
       categoryId: catStart,

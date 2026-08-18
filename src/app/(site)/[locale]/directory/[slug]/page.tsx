@@ -580,7 +580,7 @@ export default async function ListingDetailPage({
               <p className="mt-4 text-sm leading-relaxed text-stone-600">
                 {isDe
                   ? `${listing.name} ist ein ${listing.categorySlugs.map(c => c.name).join(", ") || "Tierheim"}${locationText ? ` in ${locationText}` : ""}. Kontaktieren Sie ${listing.name} direkt für weitere Informationen zu verfügbaren Hunden, Vermittlungsprozessen und Besuchsmöglichkeiten.`
-                  : `${listing.name} is a ${listing.categorySlugs.map(c => c.name).join(", ") || "dog shelter"}${locationText ? ` located in ${locationText}` : ""}. Contact ${listing.name} directly for information about available dogs, the adoption process, and visiting hours.`
+                  : `${listing.name} is a ${listing.categorySlugs.map(c => c.name).join(", ") || "dog day care center"}${locationText ? ` located in ${locationText}` : ""}. Contact ${listing.name} directly for information about services, availability, and pricing.`
                 }
               </p>
               {(listing.phone || listing.email) && (
