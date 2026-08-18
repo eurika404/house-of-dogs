@@ -96,7 +96,7 @@ export function LanguagesManager({
                 <span className={`text-sm ${missingTotal ? "text-amber-700" : "text-emerald-700"}`}>
                   {missingTotal === 0
                     ? "Translations complete ✓"
-                    : `Missing: ${locale.missing.articles} articles · ${locale.missing.pages} pages · ${locale.missing.listings} shelters`}
+                    : `Missing: ${locale.missing.articles} articles · ${locale.missing.pages} pages · ${locale.missing.listings} listings`}
                 </span>
               )}
 

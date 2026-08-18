@@ -61,7 +61,7 @@ export function AiStudio({
   const [pageLocales, setPageLocales] = useState<string[]>([defaultLocale]);
   const [pageBrand, setPageBrand] = useState("House of Dogs");
   const [pageDescription, setPageDescription] = useState(
-    "A directory of dog shelters (Tierheime) across Germany helping people adopt shelter dogs.",
+    "A directory of trusted dog day care centers across Germany helping owners find the best care.",
   );
 
   const hasRunningJob = jobs.some((j) => j.status === "queued" || j.status === "running");
@@ -297,7 +297,7 @@ export function AiStudio({
             <ol className="mt-3 list-decimal space-y-2 pl-4">
               <li>Enter the verified facts about the business.</li>
               <li>AI writes name, short & full descriptions, and SEO metadata for each selected language.</li>
-              <li>The shelter is created as a <strong>draft</strong> — review it in Listings, then publish.</li>
+              <li>The listing is created as a <strong>draft</strong> — review it in Listings, then publish.</li>
             </ol>
             <p className="mt-4 text-xs text-stone-400">
               With the mock provider (offline development) content is templated. Configure a real

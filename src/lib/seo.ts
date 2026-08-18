@@ -88,7 +88,7 @@ export async function buildMetadata(options: {
   const siteName = settings.site_name ?? "House of Dogs";
   const defaultTitle = options.title
     ? `${options.title} · ${siteName}`
-    : `${siteName} — ${settings.tagline ?? "Dog shelters in Germany"}`;
+    : `${siteName} — ${settings.tagline ?? "dog day care directory"}`;
   const title = options.seo?.title
     ? `${options.seo.title} · ${siteName}`
     : defaultTitle;

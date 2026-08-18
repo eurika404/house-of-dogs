@@ -159,7 +159,7 @@ export function ListingEditor({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <Link href="/admin/listings" className="btn-ghost px-2 text-sm" aria-label="Back">←</Link>
-          <h1 className="font-display text-2xl font-bold">{name || "New shelter"}</h1>
+          <h1 className="font-display text-2xl font-bold">{name || "New listing"}</h1>
           {listing && <StatusBadge status={listing.status} />}
         </div>
         <div className="flex items-center gap-2">
@@ -169,7 +169,7 @@ export function ListingEditor({
             </a>
           )}
           <button type="button" disabled={pending} onClick={() => run(save, "Saved.")} className="btn-primary">
-            {pending ? "Saving…" : listing ? "Save" : "Create shelter"}
+            {pending ? "Saving…" : listing ? "Save" : "Create listing"}
           </button>
         </div>
       </div>
@@ -240,7 +240,7 @@ export function ListingEditor({
             <h2 className="font-semibold">Identity</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label className="label" htmlFor="l-name">Shelter name</label>
+                <label className="label" htmlFor="l-name">Listing name</label>
                 <input id="l-name" className="input" value={name} onChange={(e) => setName(e.target.value)} required />
               </div>
               <div>
@@ -380,7 +380,7 @@ export function ListingEditor({
 
               <section className="card p-5">
                 <h2 className="font-semibold">Attributes</h2>
-                <p className="mt-1 text-xs text-stone-500">e.g. "Dogs for adoption: yes", "Volunteer program: yes"</p>
+                <p className="mt-1 text-xs text-stone-500">e.g. "Dog day care: yes", "Volunteer program: yes"</p>
                 <div className="mt-4 space-y-2">
                   {attributes.map((attr, idx) => (
                     <div key={idx} className="flex gap-2">

@@ -14,7 +14,7 @@ const ROLE_OPTIONS = [
   { value: "admin", label: "Admin — full access" },
   { value: "editor", label: "Editor — write & submit content" },
   { value: "reviewer", label: "Reviewer — approve & publish content" },
-  { value: "listing_manager", label: "Listing manager — manage shelters" },
+  { value: "listing_manager", label: "Listing manager — manage listings" },
 ];
 
 export type UserRow = {

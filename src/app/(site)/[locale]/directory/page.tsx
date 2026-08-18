@@ -25,7 +25,7 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     path: `/${locale}/directory`,
-    title: locale === "de" ? "Hundeheime in Deutschland — Verzeichnis" : "Dog Shelters in Germany — Directory",
+    title: locale === "de" ? "Hundetagesbetreuung in Deutschland — Verzeichnis" : "Dog Day Care in Germany — Directory",
     description: locale === "de"
       ? "Finden Sie Tierheime, Hundeschutzhöfe und Hundebetreuung in Ihrer Nähe. Durchsuchen Sie unser Verzeichnis mit über 650 Einträgen in ganz Deutschland."
       : "Find trusted dog day care centers and care services near you. Browse our directory of 650+ verified listings across Germany.",

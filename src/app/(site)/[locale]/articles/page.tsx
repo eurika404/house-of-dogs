@@ -16,9 +16,9 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     path: `/${locale}/articles`,
-    title: locale === "de" ? "Artikel & Ratgeber — Hundeheime in Deutschland" : "Articles & Guides — Dog Shelters in Germany",
+    title: locale === "de" ? "Hunderatgeber — House of Dogs" : "Dog Care Guides — House of Dogs",
     description: locale === "de"
-      ? "Ratgeber zur Hundeadoption, Tierheim-Besuche, Kosten und Vorbereitungen. Expertenwissen für zukünftige Hundebesitzer in Deutschland."
+      ? "Ratgeber zur Hundebetreuung, Tagesbetreuung, Kosten und Vorbereitung. Expertenwissen für Hundebesitzer in Deutschland."
       : "Expert guides on dog care, day care selection, costs, and preparation. Advice for dog owners in Germany.",
   });
 }

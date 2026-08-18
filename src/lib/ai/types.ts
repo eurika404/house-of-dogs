@@ -135,7 +135,7 @@ export const PageBriefSchema = z.object({
   city: z.string().optional(),
   country: z.string().default("Germany"),
   contactEmail: z.string().optional(),
-  audience: z.string().default("people looking to adopt a dog from a German shelter"),
+  audience: z.string().default("dog owners looking for trusted day care for their dog in Germany"),
   tone: z.string().default("warm, professional, trustworthy"),
 });
 export type PageBrief = z.infer<typeof PageBriefSchema>;

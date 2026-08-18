@@ -47,7 +47,7 @@ export async function saveListingFull(input: {
   const user = await requirePermission(input.id ? "listing.edit" : "listing.create");
 
   const name = input.base.name.trim();
-  if (name.length < 2) return { ok: false, error: "Shelter name is required." };
+  if (name.length < 2) return { ok: false, error: "Business name is required." };
   if (!input.translation.name.trim()) {
     return { ok: false, error: `Name for locale "${input.translation.locale}" is required.` };
   }

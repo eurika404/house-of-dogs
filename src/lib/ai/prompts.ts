@@ -178,7 +178,7 @@ Source language: ${languageName(input.sourceLocale)}
 Rules:
 - Translate faithfully. Keep all Markdown formatting (headings, lists, links, emphasis) intact.
 - Do not add, remove, or alter facts.
-- Keep organization names in their officially used form (German shelters usually keep their German name).
+- Keep organization names in their officially used form (German day care centers usually keep their German name).
 - "excerpt" is optional in the source; if absent, write a 1-sentence summary in the target language.
 
 Source content:
@@ -204,7 +204,7 @@ Source language: ${languageName(input.sourceLocale)}
 
 Rules:
 - Translate faithfully; do not add facts.
-- Keep the shelter's official name unchanged.
+- Keep the business's official name unchanged.
 
 Source content:
 Name: ${input.name}
