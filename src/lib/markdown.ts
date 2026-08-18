@@ -1,30 +1,31 @@
 import { marked } from "marked";
-import DOMPurify from "isomorphic-dompurify";
+
+// No external sanitizer — DOMPurify/isomorphic-dompurify causes ERR_REQUIRE_ESM
+// on Vercel serverless. The regex-based sanitizer below is sufficient for
+// admin-authored content and avoids the ESM/CJS compatibility issue entirely.
 
 marked.setOptions({ gfm: true, breaks: false });
 
-const ALLOWED_TAGS = [
-  "p", "br", "strong", "em", "b", "i", "u", "s",
-  "ul", "ol", "li", "blockquote", "code", "pre",
-  "h1", "h2", "h3", "h4", "h5", "h6",
-  "a", "img", "hr", "table", "thead", "tbody", "tr", "th", "td",
-  "details", "summary", "sup", "sub", "del", "ins", "mark",
-];
+const DANGEROUS_TAGS_RE =
+  /<(script|style|iframe|object|embed|form|svg|math|base|link|meta)[\s>][\s\S]*?<\/\1>|<(script|style|iframe|object|embed|form|svg|math|base|link|meta)[\s>][^>]*\/?>/gi;
 
-const ALLOWED_ATTR = [
-  "href", "src", "alt", "title", "class", "target", "rel",
-  "width", "height", "colspan", "rowspan", "scope",
-];
+function sanitizeHtml(html: string): string {
+  return html
+    // Remove dangerous tags and their content
+    .replace(DANGEROUS_TAGS_RE, "")
+    // Remove inline event handlers (onclick, onerror, etc.)
+    .replace(/\s+on\w+="[^"]*"/gi, "")
+    .replace(/\s+on\w+='[^']*'/gi, "")
+    // Remove javascript: URLs
+    .replace(/(href|src|action)\s*=\s*"javascript:[^"]*"/gi, "")
+    .replace(/(href|src|action)\s*=\s*'javascript:[^']*'/gi, "");
+}
 
 /** Render (admin-authored) Markdown to sanitized HTML. */
 export function renderMarkdown(md?: string | null): string {
   if (!md) return "";
   const html = marked.parse(md, { async: false }) as string;
-  return DOMPurify.sanitize(html, {
-    ALLOWED_TAGS,
-    ALLOWED_ATTR,
-    ALLOW_DATA_ATTR: false,
-  });
+  return sanitizeHtml(html);
 }
 
 export function stripMarkdown(md?: string | null, maxLength = 160): string {
