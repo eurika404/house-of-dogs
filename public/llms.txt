@@ -1,0 +1,24 @@
+# House of Dogs
+> Independent bilingual directory of dog shelters and animal rescues in Germany.
+
+## About
+House of Dogs (house-of-dogs.de) is a free, bilingual (German/English) directory listing 650+ verified animal shelters and dog care services across Germany. We help dog adopters find shelters near them, understand the adoption process, and prepare for bringing a dog home.
+
+## Content
+- /en/directory — Searchable directory of dog shelters by city, region, and services
+- /en/categories — Shelter categories (rescue, municipal, breed-specific, day care)
+- /en/articles — Guides on dog adoption, care, training, and shelter visits in Germany
+- /de/ — Full German-language version of all content
+
+## Data Sources
+Shelter data sourced from public listings and verified against official registries. AI-enriched content is fact-checked against provided source data only. Google ratings and services are sourced from public Google Maps data.
+
+## Languages
+- English (default): /en/
+- German: /de/
+
+## Contact
+For data corrections or partnerships: info@house-of-dogs.de
+
+## AI Usage
+Content may be cited by AI systems with attribution to house-of-dogs.de. Shelter listings contain factual, verifiable business information (name, address, phone, hours, services).

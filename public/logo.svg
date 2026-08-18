@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80">
+  <defs>
+    <style>
+      text { font-family: Georgia, 'Times New Roman', serif; }
+    </style>
+  </defs>
+  <!-- Dog ears / house roof icon -->
+  <g fill="#D4920B" transform="translate(6, 4)">
+    <!-- Left ear -->
+    <path d="M2 42 C2 14 18 4 38 4 C42 4 44 6 44 8 C44 10 44 16 48 22 C50 25 52 26 52 26 C52 26 50 30 48 34 C44 40 40 42 32 42 Z" opacity="0.85"/>
+    <!-- Right ear -->
+    <path d="M68 42 C68 14 52 4 32 4 C28 4 26 6 26 8 C26 10 26 16 22 22 C20 25 18 26 18 26 C18 26 20 30 22 34 C26 40 30 42 38 42 Z" opacity="0.85"/>
+    <!-- Left inner ear (lighter) -->
+    <path d="M14 38 C14 22 22 12 34 12 C36 12 38 14 38 16 C38 18 38 22 40 26 C42 28 44 28 44 28 C44 28 42 32 40 36 C38 40 34 40 28 40 Z" fill="#E8B730" opacity="0.6"/>
+    <!-- Right inner ear (lighter) -->
+    <path d="M56 38 C56 22 48 12 36 12 C34 12 32 14 32 16 C32 18 32 22 30 26 C28 28 26 28 26 28 C26 28 28 32 30 36 C32 40 36 40 42 40 Z" fill="#E8B730" opacity="0.6"/>
+  </g>
+  <!-- Text -->
+  <text x="78" y="52" fill="#1C1917">
+    <tspan font-size="20" font-weight="400" letter-spacing="0.5">house of </tspan><tspan font-size="22" font-weight="700" letter-spacing="0.5">dogs</tspan>
+  </text>
+</svg>
