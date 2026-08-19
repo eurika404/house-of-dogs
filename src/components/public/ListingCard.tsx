@@ -18,22 +18,18 @@ export function ListingCard({
       href={`/${locale}/directory/${listing.slug}`}
       className="card group flex flex-col overflow-hidden transition-shadow hover:shadow-lg"
     >
-      <div className="relative h-40 overflow-hidden bg-gradient-to-br from-brand-100 via-brand-200 to-amber-100">
-        {listing.coverImage ? (
-          <Image
-            src={listing.coverImage}
-            alt={listing.name}
-            width={400}
-            height={240}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            loading="lazy"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center text-brand-400">
-            <PawIcon className="h-14 w-14 opacity-70" />
-          </div>
-        )}
+      <div className="relative h-40 overflow-hidden bg-brand-950">
+        <Image
+          src={listing.coverImage || "/default-cover.png"}
+          alt={listing.coverImage ? listing.name : ""}
+          width={400}
+          height={240}
+          className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+            !listing.coverImage ? "opacity-80" : ""
+          }`}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          loading="lazy"
+        />
         {listing.verified && (
           <span className="badge absolute right-3 top-3 bg-white/95 text-emerald-800 shadow-sm">
             <ShieldIcon className="h-3.5 w-3.5" />

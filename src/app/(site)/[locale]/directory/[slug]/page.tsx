@@ -311,8 +311,9 @@ export default async function ListingDetailPage({
                   sizes="(max-width: 1024px) 100vw, 40vw"
                 />
               ) : (
-                <div className="flex h-64 w-full items-center justify-center bg-gradient-to-br from-brand-100 via-brand-200 to-amber-100 sm:h-72">
-                  <PawIcon className="h-20 w-20 text-brand-300" />
+                <div className="h-64 w-full bg-brand-950 sm:h-72">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/default-cover.png" alt="" className="h-full w-full object-cover opacity-80" />
                 </div>
               )}
             </div>
