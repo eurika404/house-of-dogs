@@ -2,25 +2,34 @@ import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
+  const base = siteUrl();
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/admin/", "/*?*preview*"],
+        disallow: [
+          "/admin",
+          "/admin/",
+          "/api/",
+          "/_next/",
+          "/*?*preview*",
+        ],
       },
-      // Explicit allow for AI search crawlers (Google ignores llms.txt; these
-      // rules send a positive signal and override any future wildcard blocks)
+      // Explicit allow for major search and AI crawlers
+      { userAgent: "Googlebot", allow: "/" },
+      { userAgent: "Googlebot-Image", allow: "/" },
+      { userAgent: "Bingbot", allow: "/" },
       { userAgent: "GPTBot", allow: "/" },
       { userAgent: "OAI-SearchBot", allow: "/" },
       { userAgent: "ClaudeBot", allow: "/" },
       { userAgent: "PerplexityBot", allow: "/" },
       { userAgent: "anthropic-ai", allow: "/" },
       { userAgent: "Google-Extended", allow: "/" },
-      // Block training-only crawlers that don't drive search visibility
+      // Block training-only crawlers that add no search visibility
       { userAgent: "CCBot", disallow: "/" },
       { userAgent: "Bytespider", disallow: "/" },
     ],
-    sitemap: `${siteUrl()}/sitemap.xml`,
+    sitemap: `${base}/sitemap.xml`,
   };
 }
