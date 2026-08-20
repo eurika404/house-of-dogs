@@ -79,7 +79,7 @@ Hast du Fragen, Anregungen oder möchtest deine Tagesbetreuung eintragen? Besuch
 
 const privacyEn = `## 1. Data Controller
 
-House of Dogs (the website operator). Contact: hello@houseofdogs.example.
+House of Dogs (the website operator). Contact: hello@house-of-dogs.de.
 
 ## 2. Data We Process
 
@@ -110,7 +110,7 @@ Listings link to third-party websites; their privacy policies apply there.
 
 ## 8. Contact for Privacy
 
-For privacy inquiries, contact hello@houseofdogs.example.`;
+For privacy inquiries, contact hello@house-of-dogs.de.`;
 
 const termsEn = `## 1. Acceptance of Terms
 
@@ -168,15 +168,15 @@ const contactEn = `We read every message.
 
 ## For Dog Owners
 
-Questions about a listing, suggestions, or feedback on our guides: **hello@houseofdogs.example**
+Questions about a listing, suggestions, or feedback on our guides: **hello@house-of-dogs.de**
 
 ## For Day Care Providers
 
-Want your dog day care center listed, updated, or removed? Write to **listings@houseofdogs.example** with your business name, city, and a link to your website. Listings are free.
+Want your dog day care center listed, updated, or removed? Write to **listings@house-of-dogs.de** with your business name, city, and a link to your website. Listings are free.
 
 ## For Partnerships and Press
 
-**press@houseofdogs.example**
+**press@house-of-dogs.de**
 
 We usually reply within two working days.
 
