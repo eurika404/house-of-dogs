@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB" />
+      <stop offset="100%" stop-color="#FEF3C7" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F9FAFB" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)" />
+
+  <!-- Subtle grid pattern -->
+  <g stroke="#FDE68A" stroke-width="1" opacity="0.4">
+    <line x1="0" y1="100" x2="1200" y2="100" />
+    <line x1="0" y1="200" x2="1200" y2="200" />
+    <line x1="0" y1="300" x2="1200" y2="300" />
+    <line x1="0" y1="400" x2="1200" y2="400" />
+    <line x1="0" y1="500" x2="1200" y2="500" />
+    <line x1="200" y1="0" x2="200" y2="630" />
+    <line x1="400" y1="0" x2="400" y2="630" />
+    <line x1="600" y1="0" x2="600" y2="630" />
+    <line x1="800" y1="0" x2="800" y2="630" />
+    <line x1="1000" y1="0" x2="1000" y2="630" />
+  </g>
+
+  <!-- Left Content Illustration: Calculator / Coins / House of Dogs Emblem -->
+  <g transform="translate(100, 140)">
+    <!-- Decorative Card Background -->
+    <rect x="0" y="0" width="380" height="360" rx="24" fill="url(#cardGrad)" stroke="#E5E7EB" stroke-width="2" filter="drop-shadow(0 20px 25px rgba(0,0,0,0.05))" />
+    
+    <!-- Header bar -->
+    <rect x="0" y="0" width="380" height="60" rx="24" fill="#D4920B" />
+    <text x="30" y="38" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="18" fill="#FFFFFF">GERMANY DAYCARE PRICING</text>
+    
+    <!-- Price Tags -->
+    <g transform="translate(30, 90)">
+      <text x="0" y="24" font-family="system-ui, sans-serif" font-size="14" fill="#6B7280">Full-Day Average (HuTa)</text>
+      <text x="0" y="58" font-family="system-ui, sans-serif" font-weight="800" font-size="32" fill="#1F2937">€25 – €45<tspan font-size="16" font-weight="400" fill="#6B7280"> / day</tspan></text>
+      
+      <line x1="0" y1="85" x2="320" y2="85" stroke="#E5E7EB" stroke-width="1.5" />
+      
+      <text x="0" y="115" font-family="system-ui, sans-serif" font-size="14" fill="#6B7280">Monthly Pass (5 Days/Wk)</text>
+      <text x="0" y="148" font-family="system-ui, sans-serif" font-weight="800" font-size="32" fill="#D4920B">€400 – €750<tspan font-size="16" font-weight="400" fill="#6B7280"> / mo</tspan></text>
+      
+      <line x1="0" y1="175" x2="320" y2="175" stroke="#E5E7EB" stroke-width="1.5" />
+      
+      <!-- Tax Tag Badge -->
+      <rect x="0" y="195" width="320" height="48" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" />
+      <text x="16" y="225" font-family="system-ui, sans-serif" font-weight="700" font-size="14" fill="#065F46">§ 35a EStG: Up to 20% Tax Deductible</text>
+    </g>
+  </g>
+
+  <!-- Right Typography Section -->
+  <g transform="translate(540, 160)">
+    <!-- Badge -->
+    <rect x="0" y="0" width="170" height="34" rx="17" fill="#D4920B" opacity="0.15" />
+    <text x="16" y="23" font-family="system-ui, sans-serif" font-weight="700" font-size="14" fill="#92400E" letter-spacing="1">2026 PRICE GUIDE</text>
+
+    <!-- Main Title -->
+    <text x="0" y="90" font-family="Georgia, serif" font-weight="700" font-size="44" fill="#1C1917" line-height="1.2">
+      <tspan x="0" dy="0">Dog Day Care Costs</tspan>
+      <tspan x="0" dy="54">in Germany</tspan>
+    </text>
+
+    <!-- Subtitle -->
+    <text x="0" y="210" font-family="system-ui, sans-serif" font-size="20" fill="#4B5563" line-height="1.5">
+      <tspan x="0" dy="0">Comprehensive pricing rates across Berlin, Munich,</tspan>
+      <tspan x="0" dy="30">Frankfurt &amp; Hamburg + German tax deduction rules.</tspan>
+    </text>
+
+    <!-- Branding Footer -->
+    <g transform="translate(0, 300)">
+      <!-- Paw icon -->
+      <circle cx="16" cy="16" r="16" fill="#D4920B" />
+      <path d="M12 18 C12 14 14 11 16 11 C18 11 20 14 20 18 C20 20 18 22 16 22 C14 22 12 20 12 18 Z" fill="#FFFFFF"/>
+      <circle cx="11" cy="11" r="2.5" fill="#FFFFFF"/>
+      <circle cx="21" cy="11" r="2.5" fill="#FFFFFF"/>
+      <text x="44" y="22" font-family="Georgia, serif" font-weight="700" font-size="18" fill="#1C1917">house of dogs <tspan font-family="system-ui, sans-serif" font-weight="400" font-size="14" fill="#6B7280">• house-of-dogs.de</tspan></text>
+    </g>
+  </g>
+</svg>

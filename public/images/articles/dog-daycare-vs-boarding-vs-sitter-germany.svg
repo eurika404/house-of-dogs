@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7ED" />
+      <stop offset="100%" stop-color="#FFEDD5" />
+    </linearGradient>
+    <linearGradient id="cardGrad5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFFBEB" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg5)" />
+
+  <g stroke="#FED7AA" stroke-width="1" opacity="0.4">
+    <line x1="0" y1="100" x2="1200" y2="100" />
+    <line x1="0" y1="200" x2="1200" y2="200" />
+    <line x1="0" y1="300" x2="1200" y2="300" />
+    <line x1="0" y1="400" x2="1200" y2="400" />
+    <line x1="0" y1="500" x2="1200" y2="500" />
+    <line x1="200" y1="0" x2="200" y2="630" />
+    <line x1="400" y1="0" x2="400" y2="630" />
+    <line x1="600" y1="0" x2="600" y2="630" />
+    <line x1="800" y1="0" x2="800" y2="630" />
+    <line x1="1000" y1="0" x2="1000" y2="630" />
+  </g>
+
+  <!-- Left Content Illustration: Comparison Columns -->
+  <g transform="translate(100, 140)">
+    <rect x="0" y="0" width="380" height="360" rx="24" fill="url(#cardGrad5)" stroke="#FDBA74" stroke-width="2" filter="drop-shadow(0 20px 25px rgba(0,0,0,0.05))" />
+    
+    <!-- Header bar -->
+    <rect x="0" y="0" width="380" height="60" rx="24" fill="#EA580C" />
+    <text x="30" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="18" fill="#FFFFFF">CARE FORMAT COMPARISON</text>
+    
+    <g transform="translate(30, 85)">
+      <!-- Option 1: Daycare (HuTa) -->
+      <text x="0" y="22" font-family="system-ui, sans-serif" font-weight="700" font-size="15" fill="#1E293B">1. Dog Daycare (HuTa)</text>
+      <text x="0" y="42" font-family="system-ui, sans-serif" font-size="13" fill="#6B7280">Workday supervision &amp; dog social packs</text>
+      <line x1="0" y1="56" x2="320" y2="56" stroke="#FED7AA" stroke-width="1" />
+
+      <!-- Option 2: Dog Boarding (Hundepension) -->
+      <text x="0" y="80" font-family="system-ui, sans-serif" font-weight="700" font-size="15" fill="#1E293B">2. Boarding (Hundepension)</text>
+      <text x="0" y="100" font-family="system-ui, sans-serif" font-size="13" fill="#6B7280">Overnight stays &amp; vacation care</text>
+      <line x1="0" y1="114" x2="320" y2="114" stroke="#FED7AA" stroke-width="1" />
+
+      <!-- Option 3: Private Sitter -->
+      <text x="0" y="138" font-family="system-ui, sans-serif" font-weight="700" font-size="15" fill="#1E293B">3. Private Dog Sitter / Walker</text>
+      <text x="0" y="158" font-family="system-ui, sans-serif" font-size="13" fill="#6B7280">1-on-1 home visits &amp; reactive dog care</text>
+
+      <rect x="0" y="185" width="320" height="42" rx="8" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5" />
+      <text x="16" y="211" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#C2410C">Decision Matrix Inside Guide</text>
+    </g>
+  </g>
+
+  <!-- Right Typography Section -->
+  <g transform="translate(540, 160)">
+    <rect x="0" y="0" width="180" height="34" rx="17" fill="#EA580C" opacity="0.15" />
+    <text x="16" y="23" font-family="system-ui, sans-serif" font-weight="700" font-size="14" fill="#C2410C" letter-spacing="1">CARE COMPARISON</text>
+
+    <text x="0" y="90" font-family="Georgia, serif" font-weight="700" font-size="44" fill="#1C1917" line-height="1.2">
+      <tspan x="0" dy="0">Dog Daycare vs</tspan>
+      <tspan x="0" dy="54">Boarding vs Sitters</tspan>
+    </text>
+
+    <text x="0" y="210" font-family="system-ui, sans-serif" font-size="20" fill="#4B5563" line-height="1.5">
+      <tspan x="0" dy="0">Which care model fits your dog's routine, temperament,</tspan>
+      <tspan x="0" dy="30">and budget in Germany? Complete pros, cons &amp; pricing.</tspan>
+    </text>
+
+    <g transform="translate(0, 300)">
+      <circle cx="16" cy="16" r="16" fill="#EA580C" />
+      <path d="M12 18 C12 14 14 11 16 11 C18 11 20 14 20 18 C20 20 18 22 16 22 C14 22 12 20 12 18 Z" fill="#FFFFFF"/>
+      <circle cx="11" cy="11" r="2.5" fill="#FFFFFF"/>
+      <circle cx="21" cy="11" r="2.5" fill="#FFFFFF"/>
+      <text x="44" y="22" font-family="Georgia, serif" font-weight="700" font-size="18" fill="#1C1917">house of dogs <tspan font-family="system-ui, sans-serif" font-weight="400" font-size="14" fill="#6B7280">• house-of-dogs.de</tspan></text>
+    </g>
+  </g>
+</svg>

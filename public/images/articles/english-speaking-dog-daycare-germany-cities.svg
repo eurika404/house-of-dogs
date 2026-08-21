@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF4FF" />
+      <stop offset="100%" stop-color="#FAE8FF" />
+    </linearGradient>
+    <linearGradient id="cardGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FDF2F8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg3)" />
+
+  <g stroke="#F5D0FE" stroke-width="1" opacity="0.4">
+    <line x1="0" y1="100" x2="1200" y2="100" />
+    <line x1="0" y1="200" x2="1200" y2="200" />
+    <line x1="0" y1="300" x2="1200" y2="300" />
+    <line x1="0" y1="400" x2="1200" y2="400" />
+    <line x1="0" y1="500" x2="1200" y2="500" />
+    <line x1="200" y1="0" x2="200" y2="630" />
+    <line x1="400" y1="0" x2="400" y2="630" />
+    <line x1="600" y1="0" x2="600" y2="630" />
+    <line x1="800" y1="0" x2="800" y2="630" />
+    <line x1="1000" y1="0" x2="1000" y2="630" />
+  </g>
+
+  <!-- Left Content Illustration: City Skyline / Directory Pins -->
+  <g transform="translate(100, 140)">
+    <rect x="0" y="0" width="380" height="360" rx="24" fill="url(#cardGrad3)" stroke="#F0ABFC" stroke-width="2" filter="drop-shadow(0 20px 25px rgba(0,0,0,0.05))" />
+    
+    <!-- Header bar -->
+    <rect x="0" y="0" width="380" height="60" rx="24" fill="#9333EA" />
+    <text x="30" y="38" font-family="system-ui, sans-serif" font-weight="700" font-size="18" fill="#FFFFFF">TOP HUBS FOR EXPATS</text>
+    
+    <g transform="translate(30, 85)">
+      <!-- City 1 -->
+      <text x="0" y="22" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#1E293B">Berlin</text>
+      <text x="180" y="22" font-family="system-ui, sans-serif" font-size="14" fill="#7E22CE">€25 – €38 / day</text>
+      <line x1="0" y1="38" x2="320" y2="38" stroke="#F5D0FE" stroke-width="1" />
+
+      <!-- City 2 -->
+      <text x="0" y="68" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#1E293B">Munich (München)</text>
+      <text x="180" y="68" font-family="system-ui, sans-serif" font-size="14" fill="#7E22CE">€35 – €55 / day</text>
+      <line x1="0" y1="84" x2="320" y2="84" stroke="#F5D0FE" stroke-width="1" />
+
+      <!-- City 3 -->
+      <text x="0" y="114" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#1E293B">Frankfurt am Main</text>
+      <text x="180" y="114" font-family="system-ui, sans-serif" font-size="14" fill="#7E22CE">€30 – €48 / day</text>
+      <line x1="0" y1="130" x2="320" y2="130" stroke="#F5D0FE" stroke-width="1" />
+
+      <!-- City 4 -->
+      <text x="0" y="160" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#1E293B">Hamburg &amp; NRW</text>
+      <text x="180" y="160" font-family="system-ui, sans-serif" font-size="14" fill="#7E22CE">€28 – €42 / day</text>
+      <line x1="0" y1="176" x2="320" y2="176" stroke="#F5D0FE" stroke-width="1" />
+
+      <rect x="0" y="200" width="320" height="42" rx="8" fill="#FAF5FF" stroke="#A855F7" stroke-width="1.5" />
+      <text x="16" y="226" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="#6B21A8">English-Friendly Staff &amp; Contracts</text>
+    </g>
+  </g>
+
+  <!-- Right Typography Section -->
+  <g transform="translate(540, 160)">
+    <rect x="0" y="0" width="180" height="34" rx="17" fill="#9333EA" opacity="0.15" />
+    <text x="16" y="23" font-family="system-ui, sans-serif" font-weight="700" font-size="14" fill="#7E22CE" letter-spacing="1">LOCAL CITY DIRECTORY</text>
+
+    <text x="0" y="90" font-family="Georgia, serif" font-weight="700" font-size="44" fill="#1C1917" line-height="1.2">
+      <tspan x="0" dy="0">English-Speaking</tspan>
+      <tspan x="0" dy="54">Dog Daycare in Germany</tspan>
+    </text>
+
+    <text x="0" y="210" font-family="system-ui, sans-serif" font-size="20" fill="#4B5563" line-height="1.5">
+      <tspan x="0" dy="0">City guide for Berlin, Munich, Frankfurt &amp; Hamburg.</tspan>
+      <tspan x="0" dy="30">How to find, book, and navigate bilingual daycare centers.</tspan>
+    </text>
+
+    <g transform="translate(0, 300)">
+      <circle cx="16" cy="16" r="16" fill="#9333EA" />
+      <path d="M12 18 C12 14 14 11 16 11 C18 11 20 14 20 18 C20 20 18 22 16 22 C14 22 12 20 12 18 Z" fill="#FFFFFF"/>
+      <circle cx="11" cy="11" r="2.5" fill="#FFFFFF"/>
+      <circle cx="21" cy="11" r="2.5" fill="#FFFFFF"/>
+      <text x="44" y="22" font-family="Georgia, serif" font-weight="700" font-size="18" fill="#1C1917">house of dogs <tspan font-family="system-ui, sans-serif" font-weight="400" font-size="14" fill="#6B7280">• house-of-dogs.de</tspan></text>
+    </g>
+  </g>
+</svg>
