@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/db";
-import { getSettings } from "@/lib/settings";
+import { getCachedSettings, getCachedDefaultLocale, getCachedLocales } from "@/lib/cache";
 
 export function siteUrl(): string {
   return (
@@ -84,7 +83,7 @@ export async function buildMetadata(options: {
   /** Exact hreflang map (locale -> absolute URL) when per-translation slugs are known. */
   languages?: Record<string, string>;
 }): Promise<Metadata> {
-  const settings = await getSettings();
+  const settings = await getCachedSettings();
   const siteName = settings.site_name ?? "House of Dogs";
   const defaultTitle = options.title
     ? `${options.title} · ${siteName}`
@@ -100,7 +99,7 @@ export async function buildMetadata(options: {
 
   let languages = options.languages;
   if (languages) {
-    const def = await getDefaultLocaleCode();
+    const def = await getCachedDefaultLocale();
     if (!languages["x-default"] && languages[def]) {
       languages = { ...languages, "x-default": languages[def] };
     }
@@ -132,19 +131,6 @@ export async function buildMetadata(options: {
   };
 }
 
-const getCachedDefaultLocale = unstable_cache(
-  async () => {
-    const loc = await prisma.locale.findFirst({ where: { isDefault: true } });
-    return loc?.code ?? "en";
-  },
-  ["default-locale"],
-  { revalidate: 300, tags: ["locales"] },
-);
-
-async function getDefaultLocaleCode(): Promise<string> {
-  return getCachedDefaultLocale();
-}
-
 function parseRobots(value: string): { index: boolean; follow: boolean } {
   const v = value.toLowerCase();
   return {
@@ -153,18 +139,6 @@ function parseRobots(value: string): { index: boolean; follow: boolean } {
   };
 }
 
-const getCachedLocaleCodes = unstable_cache(
-  async () => {
-    const locales = await prisma.locale.findMany({
-      where: { enabled: true },
-      select: { code: true, isDefault: true },
-    });
-    return locales;
-  },
-  ["locale-codes"],
-  { revalidate: 60, tags: ["locales"] },
-);
-
 /**
  * hreflang alternates: same path with the locale prefix swapped for every
  * enabled locale, plus x-default pointing at the default locale version.
@@ -172,7 +146,7 @@ const getCachedLocaleCodes = unstable_cache(
 export async function languageAlternates(
   path: string,
 ): Promise<Record<string, string>> {
-  const locales = await getCachedLocaleCodes();
+  const locales = await getCachedLocales();
   const parts = path.split("/");
   const result: Record<string, string> = {};
   for (const loc of locales) {

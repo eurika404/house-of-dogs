@@ -4,12 +4,11 @@ import "@/app/globals.css";
 import { SiteHeader } from "@/components/public/SiteHeader";
 import { SiteFooter } from "@/components/public/SiteFooter";
 import { fontFraunces, fontInter } from "@/lib/fonts";
-import { getEnabledLocales, resolveLocale, promoteDueScheduled } from "@/lib/content";
+import { resolveLocale, promoteDueScheduled } from "@/lib/content";
 import { createTranslator } from "@/lib/i18n/dictionaries";
-import { getSettings } from "@/lib/settings";
 import { buildMetadata } from "@/lib/seo";
+import { getCachedSettings, getCachedLocales } from "@/lib/cache";
 
-// ISR: revalidate public pages every 5 minutes
 export const revalidate = 300;
 
 export async function generateMetadata({
@@ -18,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const settings = await getSettings();
+  const settings = await getCachedSettings();
   return {
     ...(await buildMetadata({ locale, path: `/${locale}` })),
     icons: {
@@ -42,8 +41,8 @@ export default async function SiteLayout({
   await promoteDueScheduled();
 
   const [locales, settings] = await Promise.all([
-    getEnabledLocales(),
-    getSettings(locale),
+    getCachedLocales(),
+    getCachedSettings(locale),
   ]);
   const siteName = settings.site_name ?? "House of Dogs";
   const siteLogoUrl = settings.site_logo ? "/api/site-logo" : undefined;
